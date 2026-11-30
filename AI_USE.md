@@ -13,3 +13,8 @@ with the people using and providing AI tools.
 This notice does not waive, transfer, or limit the responsibility
 of the people and organizations who design, train, market, sell,
 provide, update, or operate these systems.
+
+## Module 5 customization
+
+OpenAI Codex helped implement and verify the analysis pipeline, generate the
+report figure, and draft the project documentation.

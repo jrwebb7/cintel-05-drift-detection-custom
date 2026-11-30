@@ -1,7 +1,7 @@
 # ============================================================
 # CITATION.cff (How to cite this project)
 # ============================================================
-
+#
 # REQ.UNIVERSAL: Professional open projects SHOULD include CITATION.cff.
 # WHY: Support correct citation and attribution.
 # ALT: Internal or private repositories may omit citation metadata.
@@ -11,36 +11,20 @@
 cff-version: "1.2.0"
 message: "If using this project, please cite it as described in this file."
 type: software
-
-title: cintel-05-drift-detection
-date-released: "2026-03-06"
-
+title: Fellowship Onboarding Portal Drift Detection
+date-released: "2026-11-29"
 authors:
-  - family-names: Case
-    given-names: Denise M.
-    orcid: "https://orcid.org/0000-0001-6165-7389"
-    affiliation: "Northwest Missouri State University, USA"
-
-repository-code: "https://github.com/denisecase/cintel-05-drift-detection"
-url: "https://github.com/denisecase/cintel-05-drift-detection"
+  - family-names: Webb
+    given-names: James
+repository-code: "https://github.com/jrwebb7/cintel-05-drift-detection-custom"
+url: "https://jrwebb7.github.io/cintel-05-drift-detection-custom/"
 license: MIT
-
 abstract: |
-  Continuous Intelligence Example Project 5 - Drift Detection.
-  Demonstrates professional Python project structure and workflows.
-
+  Compares latency and error-rate drift across simulated fellowship onboarding
+  portal scenarios. Adapted from Denise Case's Continuous Intelligence example.
 keywords:
-  - data analytics
-  - continuous intelligence
   - drift detection
-  - professional workflows
-  - reproducible workflows
-  - software quality
-  - git
-  - github
-  - prek
-  - python
-  - ruff
-  - ty
-  - uv
-  - zensical
+  - continuous intelligence
+  - service reliability
+  - Python
+  - Polars
