@@ -1,8 +1,8 @@
-# cintel-05-drift-detection
+# cintel-05-drift-detection-custom
 
 [![Python 3.14](https://img.shields.io/badge/python-3.14%2B-blue?logo=python)](pyproject.toml)
-[![CI](https://github.com/denisecase/cintel-05-drift-detection/actions/workflows/ci-python-zensical.yml/badge.svg)](https://github.com/denisecase/cintel-05-drift-detection/actions/workflows/ci-python-zensical.yml)
-[![Documentation](https://img.shields.io/badge/docs-site-blue?logo=github)](https://denisecase.github.io/cintel-05-drift-detection/)
+[![CI](https://github.com/jrwebb7/cintel-05-drift-detection-custom/actions/workflows/ci-python-zensical.yml/badge.svg)](https://github.com/jrwebb7/cintel-05-drift-detection-custom/actions/workflows/ci-python-zensical.yml)
+[![Documentation](https://img.shields.io/badge/docs-site-blue?logo=github)](https://jrwebb7.github.io/cintel-05-drift-detection-custom/)
 
 [![uv managed](https://img.shields.io/badge/uv-managed-DE5FE9)](https://docs.astral.sh/uv/)
 [![ty type checked](https://img.shields.io/badge/ty-type_checked-2F80ED)](https://docs.astral.sh/ty/)
@@ -13,9 +13,11 @@
 
 ## Project Overview
 
-Author: Denise Case
+Author: James Webb
 
-Date: 2026 October
+Date: 2026-11
+
+Based on [Denise Case's example](https://github.com/denisecase/cintel-05-drift-detection).
 
 This project introduces drift detection.
 
@@ -24,6 +26,12 @@ and identify changes that exceed defined thresholds.
 
 The project is configured in
 [pyproject.toml](pyproject.toml).
+
+## Planned Customization
+
+I plan to compare average latency per request across the two periods.
+For each period, I will divide total latency by total requests and
+report the change in milliseconds per request alongside the existing metrics.
 
 ## Data
 
@@ -112,7 +120,7 @@ uv run pytest
 
 ## Project Documentation
 
-The [hosted documentation site](https://denisecase.github.io/cintel-05-drift-detection/)
+The [hosted documentation site](https://jrwebb7.github.io/cintel-05-drift-detection-custom/)
 is published using Zensical and GitHub Pages.
 
 The documentation site is used to present the project report,
@@ -125,8 +133,8 @@ This project includes continuous integration and continuous deployment (CI/CD)
 to check project files and publish the docs.
 GitHub Actions include:
 
-- [CI: Python and Documentation Checks](https://github.com/denisecase/cintel-05-drift-detection/actions/workflows/ci-python-zensical.yml)
-- [CD: Documentation Deployment](https://github.com/denisecase/cintel-05-drift-detection/actions/workflows/deploy-zensical.yml)
+- [CI: Python and Documentation Checks](https://github.com/jrwebb7/cintel-05-drift-detection-custom/actions/workflows/ci-python-zensical.yml)
+- [CD: Documentation Deployment](https://github.com/jrwebb7/cintel-05-drift-detection-custom/actions/workflows/deploy-zensical.yml)
 
 ## Developer Reference
 
@@ -211,7 +219,7 @@ testing, documentation, and code quality.
 
 ## Links
 
-- [Hosted Documentation](https://denisecase.github.io/cintel-05-drift-detection/)
+- [Hosted Documentation](https://jrwebb7.github.io/cintel-05-drift-detection-custom/)
 - [Professional Python Workflow Guide](https://denisecase.github.io/pro-analytics-02/)
 - [Citation](CITATION.cff)
 - [License](LICENSE)

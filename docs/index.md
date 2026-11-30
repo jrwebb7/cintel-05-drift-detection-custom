@@ -20,9 +20,9 @@ Two datasets represent different observation periods:
 Each contains measurements of requests,
 errors, and total latency.
 
-[View Reference Data](https://github.com/denisecase/cintel-05-drift-detection/blob/main/data/reference_metrics.csv)
+[View Reference Data](https://github.com/jrwebb7/cintel-05-drift-detection-custom/blob/main/data/reference_metrics.csv)
 
-[View Current Data](https://github.com/denisecase/cintel-05-drift-detection/blob/main/data/current_metrics.csv)
+[View Current Data](https://github.com/jrwebb7/cintel-05-drift-detection-custom/blob/main/data/current_metrics.csv)
 
 ## Methods
 
@@ -55,9 +55,9 @@ be justified for a production monitoring system.
 
 **All three metrics exceeded their configured thresholds.**
 
-[View Drift Results](https://github.com/denisecase/cintel-05-drift-detection/blob/main/artifacts/drift_summary.csv)
+[View Drift Results](https://github.com/jrwebb7/cintel-05-drift-detection-custom/blob/main/artifacts/drift_summary.csv)
 
-[View Detailed Summary](https://github.com/denisecase/cintel-05-drift-detection/blob/main/artifacts/drift_summary_long.csv)
+[View Detailed Summary](https://github.com/jrwebb7/cintel-05-drift-detection-custom/blob/main/artifacts/drift_summary_long.csv)
 
 ## Interpretation
 
@@ -99,13 +99,13 @@ not proof that a system is malfunctioning.
 - [**Project Instructions**](project-instructions.md)
 - [**Glossary**](glossary.md)
 - [**API**](api.md)
-- [**Reactive App**](./app/index.html)
+- [**Reactive App Source**](https://github.com/jrwebb7/cintel-05-drift-detection-custom/blob/main/src/cintel/app.py)
 
 ## Project Links
 
-- [GitHub Repository](https://github.com/denisecase/cintel-05-drift-detection)
-- [Example Pipeline](https://github.com/denisecase/cintel-05-drift-detection/blob/main/src/cintel/drift_detector.py)
-- [Results and Artifacts](https://github.com/denisecase/cintel-05-drift-detection/tree/main/artifacts)
+- [GitHub Repository](https://github.com/jrwebb7/cintel-05-drift-detection-custom)
+- [Example Pipeline](https://github.com/jrwebb7/cintel-05-drift-detection-custom/blob/main/src/cintel/drift_detector.py)
+- [Results and Artifacts](https://github.com/jrwebb7/cintel-05-drift-detection-custom/tree/main/artifacts)
 
 ## Project Resources
 
