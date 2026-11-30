@@ -1,7 +1,7 @@
 """drift_detector.py - Project script (example).
 
-Author: Your Name Here
-Date: 2026-mm-dd
+Customization author: James Webb
+Date: 2026-11
 
 Reference and Current System Metrics Data
 

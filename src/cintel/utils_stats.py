@@ -1,5 +1,8 @@
 """utils_stats.py.
 
+Customization author: James Webb
+Date: 2026-11
+
 Statistical comparisons for system monitoring.
 
 Compare error rates between reference and current observations.
