@@ -99,6 +99,17 @@ For the next run, I will raise the total-latency threshold to 2,000 ms.
 I expect the same 1,835 ms increase and a cleared latency flag. The request
 and error flags should stay true because their thresholds will stay the same.
 
+### Total latency threshold experiment
+
+I changed `LATENCY_DRIFT_THRESHOLD` from 1,000 ms to 2,000 ms in
+[`src/cintel/drift_detector.py`](src/cintel/drift_detector.py) and ran the
+same command on the same input files. The observed increase stayed at
+1,835 ms. As predicted, only the latency flag changed from `true` to
+`false`. The request and error flags remained `true`.
+
+The cutoff controls when a difference gets flagged. An appropriate cutoff
+depends on the variability and practical needs of the service being monitored.
+
 The pipeline produces:
 
 - `artifacts/drift_summary.csv` - summary comparisons and drift flags.
