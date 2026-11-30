@@ -1,0 +1,4 @@
+period,windows,total_requests,total_errors,total_latency_ms,mean_latency_ms_per_request,error_rate_pct,latency_change_ms,error_rate_change_pp,latency_drift,error_rate_drift
+reference,6,6100,33,610720,100.12,0.54,0.00,0.00,false,false
+traffic_only,6,12200,66,1221440,100.12,0.54,0.00,0.00,false,false
+degraded_service,6,12200,244,1526440,125.12,2.00,25.00,1.46,true,true

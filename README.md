@@ -33,6 +33,20 @@ I plan to compare average latency per request across the two periods.
 For each period, I will divide total latency by total requests and
 report the change in milliseconds per request alongside the existing metrics.
 
+## Run the Custom Portal Analysis
+
+From the project root:
+
+```shell
+uv sync --locked
+uv run --locked python -m cintel.portal_drift
+```
+
+This reads [synthetic portal metrics](data/onboarding_portal_metrics.csv)
+and writes a [comparison CSV](artifacts/portal_drift_summary.csv) and a
+[comparison figure](docs/images/portal-drift-comparison.png).
+Read the [project report](docs/index.md) for the thresholds and interpretation.
+
 ## Data
 
 The example uses two datasets from `data/`:

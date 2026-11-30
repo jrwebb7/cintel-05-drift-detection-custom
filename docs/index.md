@@ -1,115 +1,48 @@
-# Detecting Changes in System Behavior
+# Detecting drift in a fellowship onboarding portal
 
-Continuous Intelligence | Project 05 | Example Report
+James Webb · November 2026
 
-## Overview
-
-This project examines whether recent system behavior
-differs meaningfully from an earlier reference period.
-
-The objective is to detect changes in operational metrics
-that may indicate a need for investigation.
+When onboarding traffic doubles, do responses become slower or more likely
+to fail? This project compares service measures against a reference period
+and tests what happens when traffic and service quality change.
 
 ## Data
 
-Two datasets represent different observation periods:
-
-- Reference data representing earlier behavior.
-- Current data representing more recent behavior.
-
-Each contains measurements of requests,
-errors, and total latency.
-
-[View Reference Data](https://github.com/jrwebb7/cintel-05-drift-detection-custom/blob/main/data/reference_metrics.csv)
-
-[View Current Data](https://github.com/jrwebb7/cintel-05-drift-detection-custom/blob/main/data/current_metrics.csv)
+The [data card](onboarding-portal-data.md) describes 18 synthetic one-hour
+windows. The reference, traffic-only, and degraded-service scenarios
+have six windows each. The two higher-traffic scenarios have the same
+request counts.
 
 ## Methods
 
-The pipeline calculates the mean of each metric
-for both observation periods.
-
-It then calculates:
-
-    difference = current_mean - reference_mean
-
-Drift is flagged when the absolute difference
-exceeds the configured threshold.
-
-The example thresholds are:
-
-- Requests: 20.
-- Errors: 2.
-- Total latency: 1,000 milliseconds.
-
-These thresholds are illustrative and should
-be justified for a production monitoring system.
+The [portal pipeline](https://github.com/jrwebb7/cintel-05-drift-detection-custom/blob/main/src/cintel/portal_drift.py)
+uses Polars to add up requests, errors, and latency within each period.
+It divides each period's total latency and total failures by the total
+number of requests. A change flags when it exceeds 10 ms per request
+or 0.50 percentage points of error rate in either direction.
 
 ## Results
 
-| Metric             | Reference Mean | Current Mean | Difference |
-| ------------------ | -------------: | -----------: | ---------: |
-| Requests           |          128.3 |        164.5 |      +36.2 |
-| Errors             |            2.3 |          6.3 |       +4.0 |
-| Total latency (ms) |          3,835 |        5,670 |     +1,835 |
+| Scenario | Requests | Errors | Total latency (ms) | Latency (ms/request) | Error rate | Flags |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Reference | 6,100 | 33 | 610,720 | 100.12 | 0.54% | None |
+| Traffic only | 12,200 | 66 | 1,221,440 | 100.12 | 0.54% | None |
+| Degraded service | 12,200 | 244 | 1,526,440 | 125.12 | 2.00% | Latency and error rate |
 
-**All three metrics exceeded their configured thresholds.**
+![Bar charts showing identical per-request performance for reference and traffic-only scenarios, with higher latency and error rate in degraded service.](images/portal-drift-comparison.png)
 
-[View Drift Results](https://github.com/jrwebb7/cintel-05-drift-detection-custom/blob/main/artifacts/drift_summary.csv)
-
-[View Detailed Summary](https://github.com/jrwebb7/cintel-05-drift-detection-custom/blob/main/artifacts/drift_summary_long.csv)
+The [comparison CSV](https://github.com/jrwebb7/cintel-05-drift-detection-custom/blob/main/artifacts/portal_drift_summary.csv)
+records the observed changes and both flags. Two runs produced identical
+CSV and chart files. An independent calculation from the source rows
+matched the reported rates and flags.
 
 ## Interpretation
 
-The current period shows higher average request volume,
-higher average errors, and greater total latency.
+Doubling traffic alone doubled the raw error count and total latency.
+Average latency and the error rate stayed level. At the same higher
+traffic volume, the degraded-service case crossed both thresholds, with
+25.00 ms more latency per request and a 1.46-point higher error rate.
 
-These changes suggest that the system is operating
-differently from its reference behavior.
-
-An analyst could investigate whether the changes
-reflect increased workload, changing demand,
-or a potential performance problem.
-
-## Limitations
-
-The approach compares means using fixed thresholds.
-
-It does not account for variability,
-statistical significance, or seasonal patterns.
-
-Higher request volume may also explain part
-of the increase in errors and total latency.
-
-Additional normalized signals, such as error rate
-and average latency per request, would help
-distinguish workload changes from degraded performance.
-
-## Conclusion
-
-Baseline comparisons provide a practical starting point
-for detecting changes in operational behavior.
-
-Drift indicators are evidence for investigation,
-not proof that a system is malfunctioning.
-
-## Documentation Index
-
-- **Home** - this landing page
-- [**Project Instructions**](project-instructions.md)
-- [**Glossary**](glossary.md)
-- [**API**](api.md)
-- [**Reactive App Source**](https://github.com/jrwebb7/cintel-05-drift-detection-custom/blob/main/src/cintel/app.py)
-
-## Project Links
-
-- [GitHub Repository](https://github.com/jrwebb7/cintel-05-drift-detection-custom)
-- [Example Pipeline](https://github.com/jrwebb7/cintel-05-drift-detection-custom/blob/main/src/cintel/drift_detector.py)
-- [Results and Artifacts](https://github.com/jrwebb7/cintel-05-drift-detection-custom/tree/main/artifacts)
-
-## Project Resources
-
-- [Project Instructions](project-instructions.md)
-- [Professional Python Guide](https://denisecase.github.io/pro-analytics-02/)
-- [Professional Python Project Explainer](https://pup-pack.github.io/professional-python-project-explainer/).
-- [Suggested Datasets](https://denisecase.github.io/pro-analytics-02/reference/datasets/cintel/)
+The comparison uses controlled synthetic data. A production application
+would compare equivalent reporting windows and check whether a change
+persists before escalating it.
