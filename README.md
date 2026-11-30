@@ -87,6 +87,18 @@ uv run marimo run  src/cintel/app.py
 
 ## Results
 
+### Original pipeline baseline
+
+The original pipeline loaded 10 reference observations and 10 current
+observations. The increases were 36.2 requests, 4.0 errors, and 1,835 ms of
+total latency per observation. Each increase exceeded its original threshold
+of 20 requests, 2 errors, or 1,000 ms, respectively. The mean error rate across
+observations rose from 1.79% to 3.82%.
+
+For the next run, I will raise the total-latency threshold to 2,000 ms.
+I expect the same 1,835 ms increase and a cleared latency flag. The request
+and error flags should stay true because their thresholds will stay the same.
+
 The pipeline produces:
 
 - `artifacts/drift_summary.csv` - summary comparisons and drift flags.
